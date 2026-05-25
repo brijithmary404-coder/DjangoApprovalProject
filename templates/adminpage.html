@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Page</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:40px;
+        }
+
+        table{
+            width:100%;
+            background:white;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            border:1px solid gray;
+            padding:15px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        button{
+            padding:8px 15px;
+            border:none;
+            background:green;
+            color:white;
+            border-radius:5px;
+        }
+
+        h1{
+            text-align:center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>ADMIN APPROVAL PAGE</h1>
+
+<table>
+
+    <tr>
+        <th>Username</th>
+        <th>Email Id</th>
+        <th>Password</th>
+        <th>Action</th>
+    </tr>
+
+    {% for i in users %}
+
+    <tr>
+        <td>{{ i.username }}</td>
+        <td>{{ i.email }}</td>
+        <td>{{ i.password }}</td>
+
+        <td>
+            {% if i.approved %}
+                Approved
+                            {% else %}
+                <a href="/approve/{{ i.id }}/">
+                    <button>Approve</button>
+                </a>
+                <a href="/reject/{{ i.id }}/">
+                    <button style="background:red; margin-top:5px;">Reject</button>
+
+                    <button onclick="history.back()" 
+style="padding:8px 15px; background:red; color:white; border:none; border-radius:5px;">
+    Back
+</button>
+                </a>
+            {% endif %}
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
